@@ -1,0 +1,5 @@
+model_size,valid_from,valid_to,usd_per_million_tokens
+small,2026-01-01,2026-12-09,0.5
+small,2026-12-10,2027-12-31,0.4
+large,2026-01-01,2026-12-09,9
+large,2026-12-10,2027-12-31,12

@@ -14,6 +14,7 @@ These are small, runnable examples of putting FactQL behind an AI app or agent.
 | [`function-calling/`](function-calling) | FactQL as a tool for OpenAI-compatible function calling | Python |
 | [`nextjs-route/`](nextjs-route) | A server route that keeps your key off the browser | TypeScript |
 | [`embed-chat/`](embed-chat) | A ready-made chat on any web page with one tag | HTML |
+| [`ai-cost-per-customer/`](ai-cost-per-customer) | Find customers who cost more in AI than they pay, and check the answer against your own query | Python |
 
 ## Before you start
 
