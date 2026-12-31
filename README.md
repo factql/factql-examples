@@ -15,6 +15,7 @@ These are small, runnable examples of putting FactQL behind an AI app or agent.
 | [`nextjs-route/`](nextjs-route) | A server route that keeps your key off the browser | TypeScript |
 | [`embed-chat/`](embed-chat) | A ready-made chat on any web page with one tag | HTML |
 | [`ai-cost-per-customer/`](ai-cost-per-customer) | Find customers who cost more in AI than they pay, and check the answer against your own query | Python |
+| [`golden-questions/`](golden-questions) | Test an AI that answers questions about your data: trusted queries, pytest and a GitHub Actions workflow | Python |
 | [`paid-but-locked-out/`](paid-but-locked-out) | Find customers who paid but lost access after a failed payment webhook | PostgreSQL |
 
 ## Before you start

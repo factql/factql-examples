@@ -1,0 +1,40 @@
+# Each case is a question and a query you trust. The query gives the right answer.
+- id: active-customers
+  question: "How many customers used AI in December 2026?"
+  sql: |
+    SELECT COUNT(DISTINCT customer_id) FROM ai_daily_usage
+    WHERE usage_date BETWEEN DATE '2026-12-01' AND DATE '2026-12-31'
+
+- id: top-customers-by-tokens
+  question: "Which 3 customers used the most tokens in December 2026? Show customer name and total tokens."
+  sql: |
+    SELECT c.customer_name, SUM(u.tokens)
+    FROM ai_daily_usage u JOIN customers c USING (customer_id)
+    WHERE u.usage_date BETWEEN DATE '2026-12-01' AND DATE '2026-12-31'
+    GROUP BY 1 ORDER BY 2 DESC LIMIT 3
+
+- id: net-paid
+  question: "What is the total amount customers paid us in December 2026, net of refunds?"
+  sql: |
+    SELECT SUM(amount_usd) FROM customer_payments
+    WHERE paid_on BETWEEN DATE '2026-12-01' AND DATE '2026-12-31'
+
+- id: cost-more-than-they-pay
+  question: >-
+    Which customers cost us more in AI usage than they paid us, net of refunds,
+    in December 2026? Price each day's tokens at the rate valid on that day.
+    Show customer name, AI cost and net paid.
+  sql: |
+    WITH ai AS (
+      SELECT u.customer_id, SUM(u.tokens / 1e6 * p.usd_per_million_tokens) AS cost
+      FROM ai_daily_usage u JOIN ai_prices p
+        ON p.model_size = u.model_size AND u.usage_date BETWEEN p.valid_from AND p.valid_to
+      WHERE u.usage_date BETWEEN DATE '2026-12-01' AND DATE '2026-12-31'
+      GROUP BY 1
+    ), paid AS (
+      SELECT customer_id, SUM(amount_usd) AS net FROM customer_payments
+      WHERE paid_on BETWEEN DATE '2026-12-01' AND DATE '2026-12-31' GROUP BY 1
+    )
+    SELECT c.customer_name, ROUND(ai.cost, 2), COALESCE(paid.net, 0)
+    FROM ai JOIN customers c USING (customer_id) LEFT JOIN paid USING (customer_id)
+    WHERE ai.cost > COALESCE(paid.net, 0)
